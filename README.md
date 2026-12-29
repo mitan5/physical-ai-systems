@@ -1,18 +1,31 @@
-# physical-ai-systems
+End-to-end Physical AI & Robotics Data Infrastructure implementations bridging Lakehouse engineering principles with multimodal sensor ingestion, temporal synchronization, semantic edge-case mining, and synthetic simulation pipelines.
+Background & Goal: Built as part of my transition from 4.5+ years of production data engineering (Python, SQL, PySpark) into Physical AI & Embodied Robotics data systems while pursuing my Master of Information and Data Science (MIDS) at UC Berkeley.
 
-End-to-end Physical AI and robotics systems implementations spanning deterministic C++20 data pipelines, ROS 2 middleware, physics simulation, policy learning, and multimodal telemetry infrastructure.
+Modules
 
-## Modules
 
-| Directory | Domain | Core Focus | Status |
-| :--- | :--- | :--- | :--- |
-| `01-cpp-ring-buffer/` | Real-Time Systems | Lock-free SPSC ring buffer, zero-allocation sensor ingestion (`ASan`/`TSan` verified) | Planned |
-| `02-ros2-sensor-ws/` | Robotics Middleware | ROS 2 lifecycle nodes, `tf2` transforms, and MoveIt 2 motion planning | Planned |
-| `04-mujoco-ekf/` | State Estimation | MJCF manipulation scene and C++ Extended Kalman Filter | Planned |
-| `05-isaac-sim2sim/` | Simulation & RL | GPU-parallel policy training in Isaac Lab with zero-shot MuJoCo transfer | Planned |
-| `07-lerobot-vla/` | Imitation & VLAs | Action-chunking / diffusion policy fine-tuning and real-time camera inference | Planned |
-| `09-mcap-lakehouse-trt/` | Data Infra & Edge | MCAP-to-Parquet multimodal lakehouse pipeline and C++ TensorRT inference server | Planned |
+Directory	Domain	Core Focus	Status
+01-rerun-multimodal-viz/
+	Spatial Telemetry & Debugging	Synchronized 3D point-cloud, RGB camera, and joint time-series logging with rerun-sdk	Completed
+02-mcap-sensor-sync/
+	Multimodal ETL & Ingestion	Parsing raw ROS 2 .mcap logs and aligning asynchronous sensor streams (30Hz–200Hz) into validated Parquet / Hugging Face LeRobot format	Planned (Jan 10)
+03-ray-delta-lakehouse/
+	Distributed Processing & Versioning	Parallel multi-episode ingestion with Ray Data and ACID dataset versioning/time-travel via Delta Lake / DuckDB	Planned (Jan 14)
+04-lancedb-edge-case-miner/
+	Data Engine & Failure Mining	CLIP multimodal embeddings + SQL telemetry filters in LanceDB to query and visualize rare robot failure modes	Planned (Jan 17)
+05-mujoco-sim-pipeline/
+	Synthetic Data & Statistical QA	Headless MuJoCo trajectory generation paired with automated statistical drift gates (KS-test / Wasserstein distance)	Planned (Jan 22)
 
-## Toolchain
-* **OS & Compilers:** Ubuntu 24.04 LTS (`x86_64`), GCC 14, Clang 18, CMake 3.28+, Ninja
-* **Verification:** AddressSanitizer (`ASan`), UndefinedBehaviorSanitizer (`UBSan`), ThreadSanitizer (`TSan`)
+ModulesExport to Sheets
+
+Toolchain & Stack
+
+• Languages & Core Data: Python 3.11+, SQL, Polars, PyArrow, Apache Parquet, DuckDB
+• Robotics & Spatial Formats: rerun-sdk, MCAP (ROS 2), Hugging Face LeRobot, MuJoCo
+• Distributed & Multimodal Storage: Ray Data, Delta Lake, LanceDB, open_clip
+• Dev & Orchestration: uv, Docker / Docker Compose, GitHub Actions
+
+Quickstart
+# Clone the repository
+git clone https://github.com/<your-username>/physical-ai-systems.git
+cd physical-ai-systems
